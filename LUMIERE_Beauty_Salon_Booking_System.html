@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIÈRE | Beauty Salon Booking</title>
+<style>
+:root{--ink:#302536;--muted:#827783;--plum:#67445f;--plum2:#8a6680;--cream:#fbf7f5;--rose:#f2e8ed;--line:#eadfe6;--white:#fff;--green:#28765e;--red:#a34350;--shadow:0 12px 32px #4d30400d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(115deg,#50364e,#76566f);color:white;padding:17px max(18px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:23px;letter-spacing:2px}.logo{width:38px;height:38px;border:1px solid #ffffff80;border-radius:50%;display:grid;place-items:center;font-size:19px}
+header small{color:#eadde8;letter-spacing:1.5px;font-size:10px;text-transform:uppercase}
+main{max-width:1200px;margin:auto;padding:25px 18px 40px}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:10px 0 20px;flex-wrap:wrap}
+.eyebrow{color:var(--plum2);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(29px,4vw,42px);margin:5px 0}p{color:var(--muted);margin:5px 0}
+.note{background:#f4ecdf;color:#80633c;border:1px solid #eadcc4;padding:10px 14px;border-radius:12px;font-size:12px;max-width:490px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:16px 18px}.stat b{display:block;font:30px Georgia,serif;color:var(--plum)}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:17px;align-items:start}
+.panel{padding:20px}.panel h2{font-size:22px;margin:0 0 15px}
+.formpanel{background:#f7eff3}
+label{display:block;font-size:12px;font-weight:700;color:#5d4b5b;margin:0 0 12px}
+input,select{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:14px inherit;min-height:41px}
+input:focus,select:focus{outline:2px solid #c8a9bf;border-color:var(--plum2)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:1px solid var(--line);background:white;color:var(--ink);padding:8px 12px;border-radius:9px;font-weight:700;cursor:pointer;font-size:12px}
+button:hover{border-color:var(--plum2)}.primary{background:var(--plum);color:white;border-color:var(--plum);width:100%;padding:12px;font-size:13px;margin-top:3px}
+.danger{color:var(--red)}.soft{background:#f8f0f4;color:var(--plum)}
+.alert{display:none;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:12px}.alert.show{display:block}.success{background:#e8f4ee;color:var(--green)}.error{background:#fae9eb;color:var(--red)}
+.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters input,.filters select{width:auto;margin:0;min-width:130px;padding:7px 9px;min-height:36px;font-size:12px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}th{text-align:left;background:#f5edf2;color:#694f65;padding:11px 9px;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td{padding:12px 9px;border-bottom:1px solid #f0e8ed}tr:last-child td{border:0}.status{display:inline-block;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:800}.Confirmed{background:#e5f2eb;color:#28765e}.Cancelled{background:#f8e7e9;color:#a34350}
+.actions{white-space:nowrap}.actions button{margin:2px;padding:5px 7px;font-size:10px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.info{margin-top:17px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.info h3{font-size:19px;margin:0 0 10px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#f8f1f5;border-radius:20px;padding:7px 11px;font-size:11px;color:#694f65}
+.footer{text-align:center;color:#9a8d98;font-size:11px;padding:25px 0}
+.modal{display:none;position:fixed;inset:0;background:#24172499;z-index:5;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.dialog{background:white;padding:22px;border-radius:17px;width:min(450px,100%);max-height:95vh;overflow:auto}.dialog h2{margin:0 0 14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){main{padding:18px 12px}.panel{padding:15px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:25px}.twocol{gap:7px}.hero{margin-top:5px}.note{max-width:none}}
+</style></head>
+<body>
+<header><div class="brand"><span class="logo">L</span><span>LUMIÈRE</span></div><small>BEAUTY SALON · BOOKING MANAGEMENT</small></header>
+<main>
+<section class="hero"><div><div class="eyebrow">A calmer way to manage appointments</div><h1>Beauty Salon Booking</h1><p>One elegant workspace for clients, specialists and appointments.</p></div><div class="note">Demo version: bookings are saved in this browser using local storage. A live multi-user system requires a Python + MySQL backend.</div></section>
+<section class="stats">
+<div class="stat"><b id="total">0</b><span>Total appointments</span></div><div class="stat"><b id="confirmed">0</b><span>Confirmed</span></div><div class="stat"><b id="cancelled">0</b><span>Cancelled</span></div><div class="stat"><b id="today">0</b><span>Today's appointments</span></div>
+</section>
+<div class="layout">
+<section class="panel formpanel"><h2 id="formTitle">New appointment</h2><div id="msg" class="alert"></div>
+<form id="bookingForm">
+<label>Client name<input id="client" required maxlength="100" placeholder="e.g. Aziza Karimova"></label>
+<label>Phone number<input id="phone" type="tel" placeholder="+998 90 123 45 67"></label>
+<label>Beauty service<select id="service"></select></label>
+<label>Specialist<select id="staff"></select></label>
+<label>Appointment date<input id="date" type="date" required></label>
+<div class="twocol"><label>Start time<input id="start" type="time" value="10:00" required></label><label>End time<input id="end" type="time" value="11:00" required></label></div>
+<button class="primary" id="submitBtn">Confirm appointment</button><p style="font-size:11px;margin-top:10px">The system prevents overlapping appointments for the same specialist.</p>
+</form></section>
+<section class="panel"><div class="toolbar"><h2 style="margin:0">Appointment schedule</h2><div class="filters"><input id="filterDate" type="date" aria-label="Filter date"><input id="search" placeholder="Search client..." aria-label="Search client"><button id="reset" class="soft">Reset</button></div></div>
+<div class="tablewrap"><table><thead><tr><th>Client</th><th>Service</th><th>Specialist</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="info"><h3>Our services</h3><div class="chips"><span class="chip">Hair styling · $25</span><span class="chip">Manicure · $18</span><span class="chip">Facial care · $30</span><span class="chip">Makeup · $35</span></div></div>
+</section></div>
+<div class="footer">LUMIÈRE BEAUTY SALON · TEAM F5 · SYSTEM ANALYSIS AND DESIGN</div>
+</main>
+<div class="modal" id="modal"><div class="dialog"><h2>Edit appointment</h2><div id="editMsg" class="alert"></div><form id="editForm">
+<label>Client name<input id="eClient" required></label><label>Phone number<input id="ePhone" type="tel"></label><label>Service<select id="eService"></select></label><label>Specialist<select id="eStaff"></select></label><label>Date<input id="eDate" type="date" required></label><div class="twocol"><label>Start<input id="eStart" type="time" required></label><label>End<input id="eEnd" type="time" required></label></div><label>Status<select id="eStatus"><option>Confirmed</option><option>Cancelled</option></select></label><div style="display:flex;gap:8px"><button class="primary" style="width:auto;flex:1">Save changes</button><button type="button" id="close">Close</button></div>
+</form></div></div>
+<script>
+(()=> {
+const services=[{id:'hair',name:'Hair styling',price:25,duration:60},{id:'mani',name:'Manicure',price:18,duration:45},{id:'facial',name:'Facial care',price:30,duration:60},{id:'makeup',name:'Makeup',price:35,duration:60}];
+const staff=['Sofia','Madina','Alina'];
+const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem('lumiereBookings')||'null')||[
+{id:1,client:'Aziza Karimova',phone:'+998 90 123 45 67',service:'hair',staff:'Sofia',date:today,start:'10:00',end:'11:00',status:'Confirmed'},
+{id:2,client:'Malika Rakhimova',phone:'+998 91 222 33 44',service:'mani',staff:'Madina',date:today,start:'11:00',end:'11:45',status:'Confirmed'},
+{id:3,client:'Dilnoza Yusupova',phone:'+998 93 555 66 77',service:'facial',staff:'Alina',date:today,start:'14:00',end:'15:00',status:'Cancelled'}
+];
+let next=Math.max(0,...data.map(x=>x.id))+1, editing=null;
+const save=()=>localStorage.setItem('lumiereBookings',JSON.stringify(data));
+const serviceName=id=>services.find(s=>s.id===id)?.name||id;
+function fill(id,items,placeholder){$(id).innerHTML=(placeholder?'<option value="">'+placeholder+'</option>':'')+items.map(x=>`<option value="${x.id||x}">${x.name||x}</option>`).join('')}
+fill('service',services,'Choose a service');fill('eService',services);fill('staff',staff,'Choose a specialist');fill('eStaff',staff);
+$('date').min=today;$('date').value=today;$('eDate').min=today;
+function conflict(v,except){return data.some(b=>b.id!==except&&b.status!=='Cancelled'&&b.staff===v.staff&&b.date===v.date&&v.start<b.end&&v.end>b.start)}
+function validate(v,except){if(!v.client.trim())return 'Please enter the client name.';if(!v.date||v.date<today)return 'Please choose today or a future date.';if(!v.start||!v.end||v.end<=v.start)return 'End time must be later than start time.';if(!v.service||!v.staff)return 'Please select a service and a specialist.';if(v.status!=='Cancelled'&&conflict(v,except))return 'This specialist already has an appointment during that time.';return ''}
+function message(id,type,msg){$(id).className='alert show '+type;$(id).textContent=msg}
+function render(){let q=$('search').value.toLowerCase(),fd=$('filterDate').value;
+let list=data.filter(b=>(!fd||b.date===fd)&&(!q||b.client.toLowerCase().includes(q))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+$('rows').innerHTML=list.length?list.map(b=>`<tr><td><b>${esc(b.client)}</b><br><small>${esc(b.phone||'')}</small></td><td>${serviceName(b.service)}</td><td>${esc(b.staff)}</td><td>${b.date}</td><td>${b.start}–${b.end}</td><td><span class="status ${b.status}">${b.status}</span></td><td class="actions"><button data-edit="${b.id}">Edit</button>${b.status==='Confirmed'?`<button data-cancel="${b.id}">Cancel</button>`:''}<button class="danger" data-delete="${b.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No appointments found.</td></tr>';
+$('total').textContent=data.length;$('confirmed').textContent=data.filter(x=>x.status==='Confirmed').length;$('cancelled').textContent=data.filter(x=>x.status==='Cancelled').length;$('today').textContent=data.filter(x=>x.date===today&&x.status==='Confirmed').length}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function values(prefix=''){return {client:$(prefix+'client').value,phone:$(prefix+'phone').value,service:$(prefix+'service').value,staff:$(prefix+'staff').value,date:$(prefix+'date').value,start:$(prefix+'start').value,end:$(prefix+'end').value,status:prefix?$('eStatus').value:'Confirmed'}}
+$('bookingForm').addEventListener('submit',e=>{e.preventDefault();let v=values(),err=validate(v,null);if(err){message('msg','error',err);return}data.push({...v,id:next++});save();$('bookingForm').reset();$('date').value=today;$('start').value='10:00';$('end').value='11:00';$('msg').className='alert';render();message('msg','success','Appointment confirmed and saved in this browser.')});
+$('rows').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let id=Number(b.dataset.edit||b.dataset.cancel||b.dataset.delete),item=data.find(x=>x.id===id);if(!item)return;
+if(b.dataset.cancel){item.status='Cancelled';save();render();return}
+if(b.dataset.delete){if(confirm('Delete this appointment?')){data=data.filter(x=>x.id!==id);save();render()}return}
+editing=id;for(let k of ['client','phone','service','staff','date','start','end'])$('e'+k[0].toUpperCase()+k.slice(1)).value=item[k];$('eStatus').value=item.status;$('editMsg').className='alert';$('modal').classList.add('open')});
+$('editForm').addEventListener('submit',e=>{e.preventDefault();let v=values('e'),err=validate(v,editing);if(err){message('editMsg','error',err);return}Object.assign(data.find(x=>x.id===editing),v);save();$('modal').classList.remove('open');render()});
+$('close').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
+$('search').oninput=render;$('filterDate').onchange=render;$('reset').onclick=()=>{$('search').value='';$('filterDate').value='';render()};
+render();
+})();
+</script></body></html>
